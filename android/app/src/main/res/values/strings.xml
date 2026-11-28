@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All UI text lives here so a Bangla translation (values-bn) can be added later. -->
+<resources>
+    <string name="app_name">ECG Edge Monitor</string>
+
+    <!-- Navigation -->
+    <string name="nav_live">Live</string>
+    <string name="nav_history">History</string>
+    <string name="nav_device">Device</string>
+    <string name="nav_settings">Settings</string>
+    <string name="session_detail_title">Session details</string>
+    <string name="about_title">About and disclaimer</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_open_session">Open session</string>
+
+    <!-- Common actions -->
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_grant">Allow</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_choose_device">Choose device</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_delete_all">Delete all</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_forget">Forget</string>
+    <string name="action_scan">Scan</string>
+    <string name="action_stop_scan">Stop scan</string>
+    <string name="action_open_bt_settings">Open Bluetooth settings</string>
+    <string name="action_clear_data">Clear all history</string>
+    <string name="action_battery_help">Battery help</string>
+    <string name="action_understand">I understand</string>
+    <string name="dash">–</string>
+
+    <!-- Disclaimer -->
+    <string name="disclaimer_title">Not a medical device</string>
+    <string name="disclaimer_text">Research and educational prototype. Not a medical device. Not for diagnosis or treatment decisions. If you feel unwell, contact a doctor or emergency services.</string>
+    <string name="disclaimer_short">Screening hints only. Not a diagnosis. Not a medical device.</string>
+    <string name="welcome_title">Welcome</string>
+    <string name="welcome_text">This app shows results from an on-device AI ECG prototype. The models make mistakes. Use Demo mode to try the app without hardware.</string>
+
+    <!-- Permissions -->
+    <string name="perm_ble_title">Bluetooth permission needed</string>
+    <string name="perm_ble_rationale">The app uses Bluetooth to find and connect to your ECG device (ESP32). It does not use your location.</string>
+    <string name="perm_notif_title">Allow alert notifications</string>
+    <string name="perm_notif_rationale">Notifications are used for the monitoring status and for alerts like a possible AF pattern or a disconnected electrode.</string>
+    <string name="perm_denied_forever">The permission was denied. You can turn it on in the app settings.</string>
+
+    <!-- Connection -->
+    <string name="conn_connected">Connected: %1$s</string>
+    <string name="conn_connecting">Connecting…</string>
+    <string name="conn_disconnected">Disconnected</string>
+    <string name="conn_demo">Demo mode</string>
+    <string name="conn_error">Problem: %1$s</string>
+
+    <!-- Live screen -->
+    <string name="live_idle_hint">Press Start to begin monitoring.</string>
+    <string name="live_waiting">Waiting for the first result…</string>
+    <string name="live_no_data">No data for more than 15 s. Check the device and the connection.</string>
+    <string name="live_updated">Last update %1$d s ago</string>
+    <string name="live_choose_device">No ECG device selected yet. Choose one on the Device screen, or turn on Demo mode.</string>
+    <string name="banner_lead_off">Electrode disconnected – check the leads</string>
+    <string name="banner_bad_signal">Signal too noisy – result not reliable</string>
+    <string name="card_signal">Signal trust</string>
+    <string name="card_rhythm">Rhythm (10 s window)</string>
+    <string name="card_hr">Heart rate</string>
+    <string name="card_beats">Beats (now / session)</string>
+    <string name="card_trend">Last 5 minutes</string>
+    <string name="bpm">beats per minute</string>
+    <string name="confidence">Model confidence: %1$d%%</string>
+    <string name="af_streak">AF windows in a row: %1$d of %2$d before an alert</string>
+    <string name="beat_n">N (normal)</string>
+    <string name="beat_s">S (supraventricular)</string>
+    <string name="beat_v">V (ventricular)</string>
+    <string name="beats_value">%1$s / %2$d</string>
+    <string name="beats_note">S-beat detection is less reliable.</string>
+    <string name="trend_description">Timeline of signal quality and rhythm for recent readings</string>
+    <string name="trend_rows">Top row: signal quality. Bottom row: rhythm (grey = not reliable).</string>
+
+    <!-- Labels -->
+    <string name="quality_good">Good</string>
+    <string name="quality_usable">Usable</string>
+    <string name="quality_bad">Bad</string>
+    <string name="quality_unknown">Unknown</string>
+    <string name="quality_lead_off">Lead off</string>
+    <string name="rhythm_normal">Normal rhythm</string>
+    <string name="rhythm_af">Possible AF pattern</string>
+    <string name="rhythm_af_short">AF</string>
+    <string name="rhythm_other">Other rhythm</string>
+    <string name="rhythm_unknown">Unknown</string>
+    <string name="rhythm_unavailable">Unavailable</string>
+
+    <string name="signal_explain_good">The signal is clean. Results can be trusted more.</string>
+    <string name="signal_explain_usable">The signal is usable but has some noise. Treat results with care.</string>
+    <string name="signal_explain_bad">The signal is too noisy. Rhythm results are not shown and do not cause alerts.</string>
+    <string name="signal_explain_lead_off">An electrode is not touching the skin. Check the leads.</string>
+    <string name="signal_explain_unknown">The device sent an unknown quality label.</string>
+    <string name="rhythm_explain_normal">The last 10 s look like a normal rhythm.</string>
+    <string name="rhythm_explain_af">Possible AF pattern detected. This is a screening hint, not a diagnosis.</string>
+    <string name="rhythm_explain_other">A rhythm that is neither normal nor AF was detected. This is a screening hint, not a diagnosis.</string>
+    <string name="rhythm_explain_unknown">The device sent an unknown rhythm label.</string>
+    <string name="rhythm_explain_unavailable">The rhythm is hidden because the signal is not reliable right now.</string>
+
+    <!-- History -->
+    <string name="range_day">24 h</string>
+    <string name="range_week">7 days</string>
+    <string name="range_month">30 days</string>
+    <string name="range_all">All</string>
+    <string name="filter_af_only">AF only</string>
+    <string name="filter_hide_bad">Hide bad quality</string>
+    <string name="history_sessions">Sessions</string>
+    <string name="history_empty">No sessions in this range yet.</string>
+    <string name="history_no_readings">No readings in this range.</string>
+    <string name="session_running">running</string>
+    <string name="session_row_summary">%1$s · %2$d readings · %3$d AF · %4$d bad</string>
+    <string name="chart_rhythm_distribution">Rhythm distribution (reliable readings)</string>
+    <string name="chart_rhythm_cd">Rhythm distribution: normal %1$s, AF %2$s, other %3$s</string>
+    <string name="chart_quality_rhythm">Quality and rhythm over time</string>
+    <string name="chart_beats">Beat counts over time</string>
+    <string name="chart_beats_cd">Beat counts over time. Totals: N %1$d, S %2$d, V %3$d</string>
+    <string name="pct_normal">Normal: %1$s</string>
+    <string name="pct_af">AF: %1$s</string>
+    <string name="pct_other">Other: %1$s</string>
+    <string name="pct_note">Bad-quality and lead-off readings are not counted.</string>
+    <string name="export_chooser">Share CSV</string>
+    <string name="confirm_delete_all_title">Delete all history?</string>
+    <string name="confirm_delete_all_text">All sessions, readings and alerts will be deleted from this phone. This cannot be undone.</string>
+    <string name="confirm_delete_session_title">Delete this session?</string>
+    <string name="confirm_delete_session_text">This session and its readings will be deleted. This cannot be undone.</string>
+    <string name="session_not_found">This session no longer exists.</string>
+    <string name="session_summary">Summary</string>
+    <string name="session_alerts">Alerts</string>
+    <string name="stat_duration">Duration</string>
+    <string name="stat_readings">Readings</string>
+    <string name="stat_normal">Time in normal rhythm</string>
+    <string name="stat_af">Time in AF pattern</string>
+    <string name="stat_other">Time in other rhythm</string>
+    <string name="stat_af_episodes">AF episodes</string>
+    <string name="stat_longest_af">Longest AF episode</string>
+    <string name="stat_beats">Beats N / S / V</string>
+    <string name="stat_bad">Readings with bad quality</string>
+    <string name="stat_lead_off">Readings with lead off</string>
+
+    <!-- Device -->
+    <string name="demo_mode">Demo mode</string>
+    <string name="demo_mode_desc">Simulated data, no hardware needed. Good for testing and for showing judges every state.</string>
+    <string name="demo_scenario">Scenario</string>
+    <string name="scenario_tour">Full tour</string>
+    <string name="scenario_tour_desc">4-minute loop: normal, usable, noisy, lead-off, AF episode, other rhythm, V beats.</string>
+    <string name="scenario_normal">Normal</string>
+    <string name="scenario_normal_desc">Mostly good signal and normal rhythm, a few V beats.</string>
+    <string name="scenario_af">AF episode</string>
+    <string name="scenario_af_desc">Repeating AF episodes of about 60 s. Triggers the AF alert.</string>
+    <string name="scenario_noisy">Noisy signal</string>
+    <string name="scenario_noisy_desc">Mostly bad quality. Shows that noise never causes rhythm alerts.</string>
+    <string name="scenario_lead_off">Lead-off</string>
+    <string name="scenario_lead_off_desc">Electrode falls off regularly. Triggers the lead-off alert.</string>
+    <string name="stop_to_change">Stop monitoring to change this.</string>
+    <string name="ble_not_available">This phone does not support Bluetooth Low Energy.</string>
+    <string name="ble_off">Bluetooth is turned off.</string>
+    <string name="saved_device">Saved device</string>
+    <string name="no_saved_device">No device saved. Scan and tap your ECG device.</string>
+    <string name="unknown_device">Unknown device</string>
+    <string name="scan_title">Find device</string>
+    <string name="scan_show_all">Show all Bluetooth devices</string>
+    <string name="scan_hint">Turn on the ESP32 (it advertises as ECG-Monitor), then press Scan.</string>
+    <string name="rssi_value">%1$d dBm</string>
+    <string name="link_title">Link details</string>
+    <string name="link_rssi">Signal strength (RSSI)</string>
+    <string name="link_mtu">MTU</string>
+    <string name="link_last_seen">Last seen</string>
+    <string name="link_frames">Frames received</string>
+    <string name="link_bad_frames">Bad frames</string>
+    <string name="link_gaps">Sequence gaps</string>
+    <string name="link_fw">Firmware schema version</string>
+
+    <!-- Settings -->
+    <string name="set_connection">Connection</string>
+    <string name="transport_ble">Bluetooth (ESP32)</string>
+    <string name="transport_demo">Demo (simulated)</string>
+    <string name="transport_wifi_later">Wi-Fi is planned for a later version.</string>
+    <string name="set_alerts">Alerts</string>
+    <string name="alert_af_rule">Possible AF after %1$d valid windows in a row (about %2$d s)</string>
+    <string name="alert_af_windows">AF windows needed</string>
+    <string name="alert_v_rule">Frequent V beats: %1$d or more in the last %2$d windows</string>
+    <string name="alert_v_threshold">V-beat threshold</string>
+    <string name="alert_lead_off_rule">Lead off for more than %1$d s</string>
+    <string name="alert_poor_rule">Bad signal for more than %1$d s</string>
+    <string name="alert_conn_rule">Connection lost</string>
+    <string name="alert_cooldown">Minutes between repeat alerts</string>
+    <string name="alert_sound">Sound</string>
+    <string name="alert_vibrate">Vibration</string>
+    <string name="slider_value">%1$s: %2$d</string>
+    <string name="set_appearance">Appearance</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="set_data">Data</string>
+    <string name="retention_label">Keep history for</string>
+    <string name="retention_days">%1$d days</string>
+    <string name="set_battery">Battery</string>
+    <string name="battery_short">Some phones stop background apps to save battery.</string>
+    <string name="battery_title">Keep monitoring running</string>
+    <string name="battery_explain">Monitoring runs as a foreground service with a notification. Some phones (Xiaomi, Oppo, Samsung and others) may still stop it. In the next screen, find ECG Edge Monitor and choose \"Don\'t optimise\" or \"Unrestricted\".</string>
+
+    <!-- About -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_project">Project</string>
+    <string name="about_project_text">Edge-AI ECG monitor. An STM32 NUCLEO-F446RE runs three int8 neural networks on the device. An ESP32 sends the results to this app over Bluetooth.</string>
+    <string name="about_student">Student: Shoumik Zaman Rongon</string>
+    <string name="about_student_id">ID: 2201180</string>
+    <string name="about_dept">Dept. of EEE, RUET</string>
+    <string name="about_models">Model performance (unseen patients)</string>
+    <string name="model_col_model">Model</string>
+    <string name="model_col_result">Result</string>
+    <string name="model_quality">Signal quality</string>
+    <string name="model_quality_result" formatted="false">98.2% accuracy</string>
+    <string name="model_beat">Beat type</string>
+    <string name="model_beat_result" formatted="false">88.6% accuracy (S-beat F1 0.12, V-beat recall 0.96)</string>
+    <string name="model_rhythm">Rhythm (10 s)</string>
+    <string name="model_rhythm_result" formatted="false">79.3% accuracy (AF F1 0.76)</string>
+    <string name="about_models_note">These numbers show the limits of the models. Results are screening hints only.</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_privacy_text">All data stays on this phone. No cloud, no accounts, no analytics. The app has no internet permission.</string>
+
+    <!-- Notifications -->
+    <string name="channel_monitoring">Monitoring status</string>
+    <string name="channel_monitoring_desc">Ongoing notification while monitoring is running.</string>
+    <string name="channel_alerts">Health alerts</string>
+    <string name="channel_alerts_desc">Possible AF pattern, frequent V beats, lead-off and connection alerts.</string>
+    <string name="channel_suffix_no_vibration">" (no vibration)"</string>
+    <string name="channel_suffix_silent">" (silent)"</string>
+    <string name="channel_suffix_quiet">" (no sound or vibration)"</string>
+    <string name="notif_monitoring_title">ECG monitoring</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_error">Problem: %1$s</string>
+    <string name="status_fmt">%1$s – %2$s – signal %3$s</string>
+    <string name="status_fmt_lead_off">%1$s – electrode disconnected</string>
+
+    <string name="alert_af_title">Possible AF pattern</string>
+    <string name="alert_af">A possible AF pattern was seen in several valid windows in a row. This is a screening hint, not a diagnosis.</string>
+    <string name="alert_v_beats_title">Frequent V beats</string>
+    <string name="alert_v_beats">Many ventricular (V) beats were detected recently. This is a screening hint, not a diagnosis.</string>
+    <string name="alert_lead_off_title">Electrode disconnected</string>
+    <string name="alert_lead_off">An electrode has been off for a while. Check the leads.</string>
+    <string name="alert_connection_lost_title">Connection lost</string>
+    <string name="alert_connection_lost">The ECG device is not connected. The app is trying to reconnect.</string>
+    <string name="alert_poor_signal_title">Poor signal</string>
+    <string name="alert_poor_signal">The signal has been too noisy for over a minute. Check the electrodes and stay still.</string>
+</resources>
