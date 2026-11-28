@@ -71,6 +71,21 @@ jobs:
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
+      # Public download: every build on main becomes a GitHub Release.
+      # Permanent link: https://github.com/<owner>/<repo>/releases/latest/download/ECG-Edge-Monitor.apk
+      - name: Publish APK as a GitHub Release (main only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk ECG-Edge-Monitor.apk
+          gh release create "v1.0.${{ github.run_number }}" ECG-Edge-Monitor.apk \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "ECG Edge Monitor v1.0.${{ github.run_number }}" \
+            --notes "Debug APK built automatically from commit ${{ github.sha }}. Research/educational prototype. Not a medical device." \
+            --latest
+
       - name: Unit tests
         working-directory: android
         run: ./gradlew testDebugUnitTest
