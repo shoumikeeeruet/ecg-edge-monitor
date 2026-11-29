@@ -58,6 +58,22 @@ jobs:
           git commit -qm "Add Android app, ESP32 bridge and docs (unpacked from bootstrap bundle)"
           git push
 
+      # Update drop: a zip uploaded to bootstrap/ with an app_changed_files/ folder is copied
+      # over the repo root and committed, then built below.
+      - name: Apply update zip (when present)
+        if: hashFiles('bootstrap/*.zip') != ''
+        run: |
+          mkdir -p /tmp/upd
+          for z in bootstrap/*.zip; do unzip -q -o "$z" -d /tmp/upd; done
+          test -d /tmp/upd/app_changed_files
+          cp -r /tmp/upd/app_changed_files/. .
+          git rm -rq bootstrap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Apply uploaded update (app_changed_files from zip)"
+          git push
+
       - name: Build debug APK
         working-directory: android
         run: |
