@@ -222,6 +222,11 @@ class BleTransport @Inject constructor(
 
     private fun markConnected(g: BluetoothGatt) {
         attempt = 0
+        // Faster connection interval for the live waveform stream.
+        try {
+            g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
+        } catch (_: SecurityException) {
+        }
         val name = target?.name?.ifBlank { null } ?: "ECG-Monitor"
         state.value = ConnectionState.Connected(deviceName = name)
         startRssiPolling(g)

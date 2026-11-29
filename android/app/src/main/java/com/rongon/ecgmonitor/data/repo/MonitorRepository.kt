@@ -16,6 +16,7 @@ import com.rongon.ecgmonitor.domain.model.DeviceTarget
 import com.rongon.ecgmonitor.domain.model.EcgReading
 import com.rongon.ecgmonitor.domain.model.LinkStats
 import com.rongon.ecgmonitor.domain.model.TransportType
+import com.rongon.ecgmonitor.domain.model.WaveformBatch
 import com.rongon.ecgmonitor.service.AlertNotifier
 import com.rongon.ecgmonitor.transport.EcgTransport
 import com.rongon.ecgmonitor.transport.ble.BleTransport
@@ -23,6 +24,7 @@ import com.rongon.ecgmonitor.transport.demo.DemoTransport
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -72,6 +74,9 @@ class MonitorRepository @Inject constructor(
     val linkStats: StateFlow<LinkStats> = activeTransport
         .flatMapLatest { it.linkStats }
         .stateIn(scope, SharingStarted.Eagerly, LinkStats())
+
+    /** Live ECG samples from the active transport (hot; only while collected). */
+    val waveform: Flow<WaveformBatch> = activeTransport.flatMapLatest { it.waveform }
 
     private val _isMonitoring = MutableStateFlow(false)
     val isMonitoring: StateFlow<Boolean> = _isMonitoring.asStateFlow()

@@ -55,6 +55,8 @@ import com.rongon.ecgmonitor.domain.model.EcgReading
 import com.rongon.ecgmonitor.domain.model.QualityLabel
 import com.rongon.ecgmonitor.domain.model.RhythmLabel
 import com.rongon.ecgmonitor.domain.model.TransportType
+import com.rongon.ecgmonitor.domain.model.WaveformBatch
+import kotlinx.coroutines.flow.Flow
 import com.rongon.ecgmonitor.service.MonitoringService
 import com.rongon.ecgmonitor.ui.common.Legend
 import com.rongon.ecgmonitor.ui.common.PermissionCard
@@ -108,6 +110,7 @@ fun LiveScreen(onOpenDevice: () -> Unit, viewModel: LiveViewModel = hiltViewMode
             onStart = { MonitoringService.start(context) },
             onStop = { MonitoringService.stop(context) },
             onChooseDevice = onOpenDevice,
+            waveform = viewModel.waveform,
         )
     }
 }
@@ -120,6 +123,7 @@ fun LiveContent(
     onStart: () -> Unit,
     onStop: () -> Unit,
     onChooseDevice: () -> Unit,
+    waveform: Flow<WaveformBatch>? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         ConnectionBar(state, canStart, onStart, onStop)
@@ -127,6 +131,9 @@ fun LiveContent(
             InfoCard(Icons.Filled.Bluetooth, stringResource(R.string.live_choose_device)) {
                 FilledTonalButton(onClick = onChooseDevice) { Text(stringResource(R.string.action_choose_device)) }
             }
+        }
+        if (waveform != null && state.isMonitoring && state.connection is ConnectionState.Connected) {
+            LiveEcgCard(waveform)
         }
         val latest = state.latest
         when {

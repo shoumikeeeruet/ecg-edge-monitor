@@ -53,4 +53,16 @@ class LineBasedTransportTest {
             assertEquals(ConnectionState.Disconnected, awaitItem())
         }
     }
+
+    @Test
+    fun waveformLines_goToWaveformFlow_notCountedAsErrors() = runTest {
+        val t = FakeTransport()
+        t.waveform.test {
+            (line(1, "Normal") + "W,5,1,2,3\n").chunked(9).forEach { t.push(it) }
+            assertEquals(5, awaitItem().seq)
+            cancelAndIgnoreRemainingEvents()
+        }
+        assertEquals(1L, t.linkStats.value.frames)
+        assertEquals(0L, t.linkStats.value.parseErrors)
+    }
 }

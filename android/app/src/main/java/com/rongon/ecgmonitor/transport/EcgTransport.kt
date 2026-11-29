@@ -2,10 +2,12 @@ package com.rongon.ecgmonitor.transport
 
 import com.rongon.ecgmonitor.data.parser.EcgJsonParser
 import com.rongon.ecgmonitor.data.parser.LineAssembler
+import com.rongon.ecgmonitor.data.parser.WaveformParser
 import com.rongon.ecgmonitor.domain.model.ConnectionState
 import com.rongon.ecgmonitor.domain.model.DeviceTarget
 import com.rongon.ecgmonitor.domain.model.EcgReading
 import com.rongon.ecgmonitor.domain.model.LinkStats
+import com.rongon.ecgmonitor.domain.model.WaveformBatch
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +23,9 @@ interface EcgTransport {
 
     /** Parsed, validated readings. Hot flow: only readings that arrive while collecting are seen. */
     val readings: Flow<EcgReading>
+
+    /** Live ECG sample batches (`W,...` lines). Hot flow, may be empty if the device does not stream. */
+    val waveform: Flow<WaveformBatch>
 
     /** Frame / error counters and link details for the Device screen. */
     val linkStats: StateFlow<LinkStats>
@@ -41,6 +46,9 @@ abstract class LineBasedTransport : EcgTransport {
     private val readingFlow = MutableSharedFlow<EcgReading>(extraBufferCapacity = 64)
     override val readings: SharedFlow<EcgReading> = readingFlow.asSharedFlow()
 
+    private val waveformFlow = MutableSharedFlow<WaveformBatch>(extraBufferCapacity = 128)
+    override val waveform: SharedFlow<WaveformBatch> = waveformFlow.asSharedFlow()
+
     protected val stats = MutableStateFlow(LinkStats())
     override val linkStats: StateFlow<LinkStats> = stats.asStateFlow()
 
@@ -53,6 +61,11 @@ abstract class LineBasedTransport : EcgTransport {
         val lines = synchronized(lock) { assembler.feed(bytes) }
         for (line in lines) {
             val now = System.currentTimeMillis()
+            if (WaveformParser.isWaveform(line)) {
+                // Live samples: never counted as result frames or parse errors.
+                WaveformParser.parse(line, now)?.let { waveformFlow.tryEmit(it) }
+                continue
+            }
             EcgJsonParser.parse(line, now)
                 .onSuccess { reading ->
                     val gap = synchronized(lock) {

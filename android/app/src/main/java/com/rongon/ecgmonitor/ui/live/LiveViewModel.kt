@@ -8,6 +8,8 @@ import com.rongon.ecgmonitor.data.settings.SettingsRepository
 import com.rongon.ecgmonitor.domain.model.ConnectionState
 import com.rongon.ecgmonitor.domain.model.EcgReading
 import com.rongon.ecgmonitor.domain.model.TransportType
+import com.rongon.ecgmonitor.domain.model.WaveformBatch
+import kotlinx.coroutines.flow.Flow
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
@@ -45,6 +47,9 @@ class LiveViewModel @Inject constructor(
     repository: MonitorRepository,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
+
+    /** Live ECG samples for the scrolling graph. */
+    val waveform: Flow<WaveformBatch> = repository.waveform
 
     private val ticker = flow {
         while (true) {

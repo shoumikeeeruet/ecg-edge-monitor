@@ -66,6 +66,9 @@
     <string name="card_hr">Heart rate</string>
     <string name="card_beats">Beats (now / session)</string>
     <string name="card_trend">Last 5 minutes</string>
+    <string name="card_live_ecg">Live ECG (5 s)</string>
+    <string name="live_ecg_waiting">Waiting for live signal…</string>
+    <string name="live_ecg_description">Scrolling live ECG waveform, last 5 seconds</string>
     <string name="bpm">beats per minute</string>
     <string name="confidence">Model confidence: %1$d%%</string>
     <string name="af_streak">AF windows in a row: %1$d of %2$d before an alert</string>

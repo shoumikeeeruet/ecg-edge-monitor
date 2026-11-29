@@ -90,3 +90,15 @@ printf("{\"v\":1,\"seq\":%lu,\"t\":%lu,\"lead_off\":%s,"
 ```
 
 Make sure the line ends with `\n` and is sent on USART1 (PA9) at 115200 baud.
+
+## 7. Live waveform lines (optional)
+
+Interleaved with the JSON lines, on the same TX characteristic and `\n` framing:
+
+```
+W,<seq>,<s1>,<s2>,...,<sN>
+```
+
+- `seq`: batch counter 0..65535 (wraps). `s1..sN`: band-pass filtered int16 samples at **125 Hz** (STM32 250 Hz decimated by 2), normally N = 25 (one line per 200 ms, ~150 bytes, one notification at MTU 247).
+- Lines starting with `W,` never count as frames or parse errors. Malformed ones are dropped silently. At most 64 samples per line.
+- The Live screen plays the samples out at 125 Hz in a scrolling 5 s graph (auto-scaled, ~0.3 s jitter buffer).
