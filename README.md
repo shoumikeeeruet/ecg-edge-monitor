@@ -9,6 +9,7 @@ An STM32 NUCLEO-F446RE samples ECG at 250 Hz and runs three int8 neural networks
 | Folder | Content |
 |---|---|
 | [`android/`](android/README.md) | Kotlin + Jetpack Compose app (Live, History, Device, Settings, Demo mode) |
+| [`desktop/`](desktop/README.md) | Windows app (`.exe`) with the same screens; reuses the Android code |
 | [`esp32_bridge/`](esp32_bridge/esp32_ble_bridge.ino) | ESP32 sketch: UART → BLE (Nordic UART Service), with a fake-data mode |
 | [`docs/ESP32_CONTRACT.md`](docs/ESP32_CONTRACT.md) | BLE UUIDs, framing, JSON schema, wiring |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Layers, data flow diagram, key decisions, tests |

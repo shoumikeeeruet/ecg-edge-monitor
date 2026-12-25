@@ -26,7 +26,8 @@ $t = Get-Date
 $p = Start-Process $Exe -ArgumentList '/quiet','/norestart' -PassThru -Wait
 "old exit $($p.ExitCode)"
 $p = Start-Process "$PWD\ECG-new.exe" -ArgumentList '/quiet','/norestart' -PassThru -Wait
-Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*,HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | ? DisplayName -like 'ECG*' | Format-Table DisplayName,DisplayVersion | Out-String
+"new exit $($p.ExitCode)"
+Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*,HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | ? DisplayName -like 'ECG*' | Format-Table DisplayName,DisplayVersion | Out-String
 "installer exit $($p.ExitCode) in $(((Get-Date)-$t).TotalSeconds) s"
 $app = Get-ChildItem -Recurse -Filter 'ECG Edge Monitor.exe' "$env:LOCALAPPDATA","$env:ProgramFiles" -ErrorAction SilentlyContinue | Select-Object -First 1
 "installed: $($app.FullName)"
