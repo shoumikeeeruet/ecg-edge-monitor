@@ -54,3 +54,22 @@ jobs:
           for f in test.log package.log ECG-Edge-Monitor-Setup.exe; do
             [ -f "$f" ] && gh release upload win-dev "$f" --clobber
           done; true
+
+  smoke:
+    if: ${{ !cancelled() }}
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download win-dev -p '*.exe' || gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[]|.name'
+      - shell: pwsh
+        run: ./desktop/dev-smoke.ps1 "$PWD\ECG-Edge-Monitor-Setup.exe" *>&1 | Tee-Object smoke.log
+      - if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tar czf shots.tgz shots smoke.log; gh release upload win-dev shots.tgz --clobber
