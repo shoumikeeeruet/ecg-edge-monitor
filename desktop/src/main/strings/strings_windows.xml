@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Windows wording for texts that talk about a phone. All other text comes from the Android strings.xml. -->
+<resources>
+    <string name="perm_ble_rationale">The app uses Bluetooth to find and connect to your ECG device (ESP32).</string>
+    <string name="confirm_delete_all_text">All sessions, readings and alerts will be deleted from this PC. This cannot be undone.</string>
+    <string name="export_chooser">Save CSV</string>
+    <string name="ble_not_available">No Bluetooth adapter was found on this PC. Demo mode still works.</string>
+    <string name="alert_vibrate">Vibration (phones only)</string>
+    <string name="set_battery">Power</string>
+    <string name="battery_short">The PC stays awake while monitoring is on.</string>
+    <string name="action_battery_help">Power help</string>
+    <string name="battery_explain">When you close the window, monitoring continues and the app stays in the system tray (near the clock). The PC will not go to sleep by itself during monitoring, but closing the laptop lid may still put it to sleep. You can change this in the Windows power settings.</string>
+    <string name="about_privacy_text">All data stays on this PC. No cloud, no accounts, no analytics. The app does not use the internet.</string>
+</resources>
