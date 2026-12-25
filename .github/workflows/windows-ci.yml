@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ !contains(github.event.head_commit.message, 'smoke-only') }}
     runs-on: windows-latest
     timeout-minutes: 45
     defaults:
@@ -34,43 +33,44 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Unit tests
-        id: tests
         working-directory: desktop
-        run: ./gradlew test --stacktrace 2>&1 | tee ../test.log
+        run: ./gradlew test --stacktrace
 
       - name: Build the installer
-        id: exe
         working-directory: desktop
         run: |
-          ./gradlew packageReleaseExe --stacktrace 2>&1 | tee ../package.log
-          cp build/compose/binaries/main-release/exe/*.exe ../ECG-new.exe
+          ./gradlew packageReleaseExe --stacktrace
+          cp build/compose/binaries/main-release/exe/*.exe ../ECG-Edge-Monitor-Setup.exe
 
-      # TEMPORARY while developing: logs and files go to a draft release (not public).
-      - name: Dev upload
-        if: always()
+      - name: Install the app and check that its window opens
+        shell: pwsh
+        run: |
+          $setup = Start-Process "$PWD\ECG-Edge-Monitor-Setup.exe" -ArgumentList '/quiet', '/norestart' -PassThru -Wait
+          if ($setup.ExitCode -ne 0) { throw "Installer failed with code $($setup.ExitCode)" }
+          Start-Process "$env:LOCALAPPDATA\ECG Edge Monitor\ECG Edge Monitor.exe"
+          foreach ($i in 1..60) {
+            Start-Sleep 1
+            $window = Get-Process 'ECG Edge Monitor' -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -eq 'ECG Edge Monitor'
+            if ($window) { "Window opened after $i s"; exit 0 }
+          }
+          throw 'The app window did not open'
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecg-edge-monitor-windows
+          path: ECG-Edge-Monitor-Setup.exe
+          if-no-files-found: error
+
+      # Public download with a fixed link. It is a pre-release, so "releases/latest" stays the Android APK:
+      # https://github.com/<owner>/<repo>/releases/download/windows/ECG-Edge-Monitor-Setup.exe
+      - name: Publish the installer (main only)
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view win-dev >/dev/null 2>&1 || gh release create win-dev --draft --title win-dev --notes "temporary" || true
-          for f in test.log package.log ECG-new.exe; do
-            [ -f "$f" ] && gh release upload win-dev "$f" --clobber
-          done; true
-
-  smoke:
-    if: ${{ !cancelled() }}
-    needs: build
-    runs-on: windows-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release download win-dev -p '*.exe' || gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[]|.name'
-      - shell: pwsh
-        run: ./desktop/dev-smoke.ps1 "$PWD\ECG-Edge-Monitor-Setup.exe" *>&1 | Tee-Object smoke.log
-      - if: always()
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: tar czf shots.tgz shots smoke.log; gh release upload win-dev shots.tgz --clobber
+          gh release view windows >/dev/null 2>&1 || gh release create windows \
+            --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "ECG Edge Monitor for Windows" \
+            --notes "Windows installer, built automatically from main. Research/educational prototype. Not a medical device."
+          gh release upload windows ECG-Edge-Monitor-Setup.exe --clobber
