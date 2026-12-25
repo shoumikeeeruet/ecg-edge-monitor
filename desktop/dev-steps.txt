@@ -1,2 +1,28 @@
-shot first
+click .68 .754
+click .83 .1875
+sleep 14
+shot live
+wheel -120
+shot live-bottom
+click .374 .94
+sleep 2
+shot history
+wheel -120
+shot history-bottom
+click .622 .94
+shot device
+wheel -120
+shot device-bottom
+click .866 .94
+shot settings
+wheel -120
+shot settings-bottom
+close
+shot closed-while-monitoring
+procs
+start
+shot reopened
+click .13 .94
+sleep 1
+shot live-again
 procs
