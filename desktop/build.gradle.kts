@@ -15,7 +15,8 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-val appVersion = "1.0.0"
+// Raise this for every new installer, so Windows replaces the older version.
+val appVersion = "1.0.1"
 val androidApp = layout.projectDirectory.dir("../android/app/src")
 
 // ---------- Shared Android sources ----------

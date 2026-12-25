@@ -43,7 +43,7 @@ jobs:
         working-directory: desktop
         run: |
           ./gradlew packageReleaseExe --stacktrace 2>&1 | tee ../package.log
-          cp build/compose/binaries/main-release/exe/*.exe ../ECG-Edge-Monitor-Setup.exe
+          cp build/compose/binaries/main-release/exe/*.exe ../ECG-new.exe
 
       # TEMPORARY while developing: logs and files go to a draft release (not public).
       - name: Dev upload
@@ -52,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view win-dev >/dev/null 2>&1 || gh release create win-dev --draft --title win-dev --notes "temporary" || true
-          for f in test.log package.log ECG-Edge-Monitor-Setup.exe; do
+          for f in test.log package.log ECG-new.exe; do
             [ -f "$f" ] && gh release upload win-dev "$f" --clobber
           done; true
 

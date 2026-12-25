@@ -10,6 +10,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import javax.swing.JOptionPane
+import javax.swing.filechooser.FileSystemView
 
 /** Saves text with the Windows "Save as" dialog (Android opens the share sheet here). */
 object Share {
@@ -17,6 +18,8 @@ object Share {
     suspend fun shareCsv(@Suppress("UNUSED_PARAMETER") context: DesktopContext, baseName: String, csv: String, chooserTitle: String) {
         val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
         val dialog = FileDialog(null as Frame?, chooserTitle, FileDialog.SAVE).apply {
+            // Start in Documents. Without this, Windows opens the program folder.
+            directory = FileSystemView.getFileSystemView().defaultDirectory.path
             file = "${baseName}_$stamp.csv"
             isVisible = true // blocks until the user has chosen
         }
